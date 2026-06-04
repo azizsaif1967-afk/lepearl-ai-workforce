@@ -9,6 +9,18 @@ function Icon({ name, className }: { name: string; className?: string }) {
   return <C className={className} />;
 }
 
+// Top category dashboard — one tile per major flow.
+const NAV_TILES = [
+  { href: "/store", icon: "ShoppingBag", title: "Shopify Storefront", desc: "Live store + admin filled with Le Pearl products" },
+  { href: "/studio", icon: "Wand2", title: "AI Studio", desc: "Turn a flat product photo into an on-model shot" },
+  { href: "/social", icon: "Megaphone", title: "Social Blast", desc: "One click publishes to every channel" },
+  { href: "/agent/feasibility", icon: "Compass", title: "Plan", desc: "Site scoring + financial modeling agents" },
+  { href: "/agent/cv", icon: "Users", title: "Hire", desc: "CV screening & shortlisting agent" },
+  { href: "/agent/inventory", icon: "Truck", title: "Buy & Move", desc: "Inventory, procurement, ERP & logistics" },
+  { href: "/agent/crm", icon: "MessageCircle", title: "Sell", desc: "CRM, marketing & sales analytics agents" },
+  { href: "/agent/web", icon: "Code2", title: "Build", desc: "Website, app & design generation agents" },
+];
+
 export default function Overview() {
   const kpis = [
     { label: "Stores", value: COMPANY.stores, suffix: "" },
@@ -37,6 +49,28 @@ export default function Overview() {
               <div className="text-2xl font-bold text-primary"><CountUp value={k.value} suffix={k.suffix} /></div>
               <div className="text-sm text-muted-foreground">{k.label}</div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Top category dashboard — quick nav across every flow */}
+      <section className="space-y-3">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-lg font-semibold">Jump into a flow</h2>
+          <span className="text-sm text-muted-foreground">Pick a category to explore</span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {NAV_TILES.map((t) => (
+            <Link key={t.href} href={t.href} data-testid={`tile-${t.href.replace(/\W/g, "")}`}>
+              <article className="group flex h-full cursor-pointer flex-col gap-2 rounded-xl border bg-card p-4 hover-elevate" style={{ borderColor: "hsl(var(--border))" }}>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon name={t.icon} className="h-5 w-5" /></span>
+                  <Icons.ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+                </div>
+                <h3 className="font-semibold">{t.title}</h3>
+                <p className="text-xs text-muted-foreground">{t.desc}</p>
+              </article>
+            </Link>
           ))}
         </div>
       </section>

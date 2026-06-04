@@ -1,6 +1,6 @@
 import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "node:fs/promises";
+import { rm, readFile, copyFile } from "node:fs/promises";
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times
@@ -57,6 +57,13 @@ async function buildAll() {
     external: externals,
     logLevel: "info",
   });
+
+  // The /api/studio route resolves studio_gen.py relative to the bundled
+  // server (dist/index.cjs), so __dirname is dist/. Copy the Python helpers
+  // into dist/ so live AI generation works in the deployed preview.
+  console.log("copying python helpers into dist...");
+  await copyFile("server/studio_gen.py", "dist/studio_gen.py");
+  await copyFile("server/generate_image.py", "dist/generate_image.py");
 }
 
 buildAll().catch((err) => {

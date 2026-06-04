@@ -11,7 +11,16 @@ import { AGENTS, GROUPS } from "@/data/company";
 import { VoiceBot } from "@/components/voicebot/voicebot";
 import Overview from "@/pages/Overview";
 import AgentPage from "@/pages/AgentPage";
+import Storefront from "@/pages/Storefront";
+import Studio from "@/pages/Studio";
+import Social from "@/pages/Social";
 import NotFound from "@/pages/not-found";
+
+const COMMERCE = [
+  { href: "/store", icon: "ShoppingBag", label: "Storefront", tag: "Shopify" },
+  { href: "/studio", icon: "Wand2", label: "AI Studio", tag: "Flat→model" },
+  { href: "/social", icon: "Megaphone", label: "Social Blast", tag: "1-click" },
+];
 
 function Icon({ name, className }: { name: string; className?: string }) {
   const C = (Icons as any)[name] ?? Icons.Circle;
@@ -53,6 +62,21 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover-elevate ${loc === "/" ? "bg-sidebar-accent" : ""}`}>
         <Icons.LayoutDashboard className="h-4 w-4" />Overview
       </Link>
+
+      <div className="mt-3">
+        <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-sidebar-foreground/50">Commerce</p>
+        {COMMERCE.map((c) => {
+          const active = loc === c.href;
+          return (
+            <Link key={c.href} href={c.href} onClick={onNavigate} data-testid={`nav-${c.href.slice(1)}`}
+              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm hover-elevate ${active ? "bg-sidebar-accent font-medium" : "text-sidebar-foreground/85"}`}>
+              <Icon name={c.icon} className="h-4 w-4 shrink-0" />
+              <span className="truncate">{c.label}</span>
+              <span className="ml-auto truncate text-[10px] text-sidebar-foreground/45">{c.tag}</span>
+            </Link>
+          );
+        })}
+      </div>
 
       {GROUPS.map((g) => (
         <div key={g.key} className="mt-3">
@@ -110,6 +134,9 @@ function Shell() {
         <div className="absolute right-5 top-4 z-10 hidden md:block"><ThemeToggle /></div>
         <Switch>
           <Route path="/" component={Overview} />
+          <Route path="/store" component={Storefront} />
+          <Route path="/studio" component={Studio} />
+          <Route path="/social" component={Social} />
           <Route path="/agent/:id" component={AgentPage} />
           <Route component={NotFound} />
         </Switch>

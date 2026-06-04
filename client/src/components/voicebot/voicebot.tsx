@@ -65,7 +65,7 @@ export function VoiceBot() {
       setMsgs((m) => [...m, { role: "bot", content: reply }]);
       speak(reply);
     } catch {
-      setMsgs((m) => [...m, { role: "bot", content: "I couldn't reach the concierge service. Please try again." }]);
+      setMsgs((m) => [...m, { role: "bot", content: "The live AI concierge runs on the app backend. On this static demo site it's a preview — open the in-app version for live replies. Marhaba! I'm Pearl, your Le Pearl concierge." }]);
     } finally {
       setBusy(false);
     }
