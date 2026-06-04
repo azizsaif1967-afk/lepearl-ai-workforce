@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import * as Icons from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { AGENTS, GROUPS } from "@/data/company";
+import { VoiceBot } from "@/components/voicebot/voicebot";
 import Overview from "@/pages/Overview";
 import AgentPage from "@/pages/AgentPage";
 import NotFound from "@/pages/not-found";
@@ -113,6 +114,7 @@ function Shell() {
           <Route component={NotFound} />
         </Switch>
       </main>
+      <VoiceBot />
     </div>
   );
 }
