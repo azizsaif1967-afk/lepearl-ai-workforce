@@ -1,0 +1,96 @@
+import type { AgentId } from "./company";
+
+// Plain-English SOP steps shown in each agent's panel.
+export const SOPS: Record<AgentId, string[]> = {
+  feasibility: [
+    "Pull footfall, rent comps, competitor count and family-demographic index for the location.",
+    "Normalise each metric to a 0–100 scale.",
+    "Apply weights: footfall 30%, family-fit 30%, rent 25% (inverse), competition 15% (inverse).",
+    "Produce a single feasibility score and a Go / Hold / No-go verdict.",
+    "Hand the winning location to the Financial Modeling agent.",
+  ],
+  finance: [
+    "Take store size, expected footfall and average basket from the feasibility step.",
+    "Project monthly revenue = footfall × conversion × average basket.",
+    "Subtract COGS (55%), rent, staff, utilities and marketing.",
+    "Build a 3-year P&L and compute break-even month.",
+    "Run a sensitivity check on conversion and rent.",
+  ],
+  cv: [
+    "Receive a batch of CVs (PDF, image or text).",
+    "Parse each into structured fields: experience, languages, skills.",
+    "Score against the role rubric (retail experience, Arabic, leadership).",
+    "Apply bias guardrails — ignore name, age, photo.",
+    "Return a ranked shortlist with a reason for each score.",
+  ],
+  inventory: [
+    "Continuously read on-hand stock per SKU per store.",
+    "Compare against the reorder point (safety stock + lead-time demand).",
+    "Flag any SKU below its reorder point.",
+    "Group flagged SKUs by supplier and draft a purchase order.",
+    "Send PO for one-click human approval, then to the supplier.",
+  ],
+  erp: [
+    "Receive a supplier invoice (PDF or scan).",
+    "Run OCR to read every line, number and total.",
+    "Map fields to ERP: vendor, PO ref, line items, totals, terms.",
+    "Validate maths and match against the original purchase order.",
+    "Post to the ERP and flag any mismatch for a human.",
+  ],
+  crm: [
+    "Listen to incoming WhatsApp messages 24/7.",
+    "Detect intent: availability, price, delivery, complaint.",
+    "Answer instantly using live stock and store data.",
+    "Capture name, number and interest as a CRM lead.",
+    "Create the order or hand a hot lead to a human.",
+  ],
+  marketing: [
+    "Take one campaign idea or product.",
+    "Generate channel-specific copy and creative for each platform.",
+    "Optimise for SEO (search), AEO (answer engines) and GEO (local).",
+    "Schedule and publish across every channel at once.",
+    "Track which channel drives the most store visits.",
+  ],
+  web: [
+    "Read a plain-English brief of the page you want.",
+    "Generate layout, semantic HTML and responsive CSS.",
+    "Add SEO meta, Open Graph and structured-data schema.",
+    "Preview on desktop and mobile.",
+    "Deploy live to the website in minutes.",
+  ],
+  app: [
+    "Take a feature brief for the loyalty app.",
+    "Scaffold each screen and its navigation.",
+    "Wire screens to the points and offers APIs.",
+    "Generate tests and a TestFlight build.",
+    "Ship to internal testers, then to the stores.",
+  ],
+  design: [
+    "Read trend signals and real sell-through by colour and size.",
+    "Rank which concepts have genuine demand.",
+    "Generate visual design concepts for the top signals.",
+    "Draft a tech-pack outline for the factory.",
+    "Recommend produce-more / reduce decisions.",
+  ],
+  procurement: [
+    "Collect quotes from candidate suppliers for a SKU.",
+    "Normalise to landed cost (price + freight + duty + lead-time risk).",
+    "Score each supplier on cost, lead time and reliability.",
+    "Recommend the best supplier with the reasoning.",
+    "Draft the order for the procurement manager to approve.",
+  ],
+  logistics: [
+    "Connect to each carrier's tracking feed.",
+    "Show every shipment's live position and progress.",
+    "Predict ETA and detect delays or customs holds early.",
+    "Alert the team before a delay causes a stockout.",
+    "Update the inventory agent with new arrival dates.",
+  ],
+  analytics: [
+    "Aggregate sales by product, size and colour in real time.",
+    "Compare units sold against stock on hand for sell-through.",
+    "Render a size × colour heatmap per product line.",
+    "Flag overstocked slow movers and understocked fast movers.",
+    "Recommend exact buy adjustments to fix the pattern.",
+  ],
+};
